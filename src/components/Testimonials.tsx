@@ -1,6 +1,7 @@
 import { MessageCircle, Quote, X } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import depoimento1 from '@/assets/depoimento-1.jpg';
 import depoimento2 from '@/assets/depoimento-2.jpg';
 import depoimento3 from '@/assets/depoimento-3.jpg';
@@ -39,12 +40,20 @@ const testimonials = [
 
 const Testimonials = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation();
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation();
 
   return (
     <section id="depoimentos" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div 
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
             <MessageCircle className="w-4 h-4" />
             <span className="text-sm font-medium">Depoimentos reais</span>
@@ -58,7 +67,12 @@ const Testimonials = () => {
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div 
+          ref={gridRef}
+          className={`grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto transition-all duration-700 delay-100 ${
+            gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           {testimonials.map((testimonial) => (
             <div key={testimonial.id} className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-border">
               {/* Image Container */}
@@ -109,7 +123,12 @@ const Testimonials = () => {
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-12">
+        <div 
+          ref={ctaRef}
+          className={`text-center mt-12 transition-all duration-700 delay-200 ${
+            ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <p className="text-muted-foreground mb-4">
             Quer fazer parte dessa lista de clientes satisfeitos?
           </p>

@@ -7,6 +7,7 @@ import {
   BadgeCheck, 
   ShieldCheck 
 } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const values = [
   {
@@ -47,11 +48,20 @@ const values = [
 ];
 
 const Values = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: missionRef, isVisible: missionVisible } = useScrollAnimation();
+  const { ref: valuesRef, isVisible: valuesVisible } = useScrollAnimation();
+
   return (
     <section id="valores" className="section-padding bg-navy text-white">
       <div className="container-section">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div 
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Nossos valores
           </span>
@@ -65,7 +75,12 @@ const Values = () => {
         </div>
 
         {/* Mission & Vision */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <div 
+          ref={missionRef}
+          className={`grid md:grid-cols-2 gap-8 mb-16 transition-all duration-700 delay-100 ${
+            missionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
             <h3 className="font-display text-2xl font-bold mb-4">Missão</h3>
             <p className="text-white/80">
@@ -86,7 +101,12 @@ const Values = () => {
         </div>
 
         {/* Values Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div 
+          ref={valuesRef}
+          className={`grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 transition-all duration-700 delay-200 ${
+            valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           {values.map((value, index) => (
             <div
               key={value.title}

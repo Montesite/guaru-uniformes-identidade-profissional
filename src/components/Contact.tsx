@@ -1,11 +1,20 @@
 import { MapPin, Phone, Mail, Clock, Instagram } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const Contact = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
+
   return (
     <section id="contato" className="section-padding bg-background">
       <div className="container-section">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div 
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Contato
           </span>
@@ -17,7 +26,12 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div 
+          ref={contentRef}
+          className={`grid lg:grid-cols-2 gap-12 transition-all duration-700 delay-100 ${
+            contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           {/* Contact Info */}
           <div>
             <h3 className="font-display text-2xl font-bold text-foreground mb-8">
