@@ -1,35 +1,47 @@
-import { Shirt, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
+import productCamiseta from '@/assets/product-camiseta.jpg';
+import productCamisa from '@/assets/product-camisa.jpg';
+import productCalca from '@/assets/product-calca.jpg';
+import productAvental from '@/assets/product-avental.jpg';
+import productJaleco from '@/assets/product-jaleco.jpg';
+import productBermuda from '@/assets/product-bermuda.jpg';
 
 const products = [
   {
     name: 'Camisetas',
     description: 'Camisetas profissionais em diversos tecidos e acabamentos.',
     features: ['Personalizáveis', 'Diversos tecidos', 'Bordado ou silk'],
+    image: productCamiseta,
   },
   {
     name: 'Camisas',
     description: 'Camisas sociais e casuais para ambientes corporativos.',
     features: ['Manga curta ou longa', 'Tecidos premium', 'Modelagem ajustada'],
+    image: productCamisa,
   },
   {
     name: 'Calças',
     description: 'Calças para diferentes setores e tipos de trabalho.',
     features: ['Alta durabilidade', 'Conforto térmico', 'Bolsos funcionais'],
+    image: productCalca,
   },
   {
     name: 'Aventais',
     description: 'Aventais para cozinhas, restaurantes e indústrias.',
     features: ['Proteção adequada', 'Fácil lavagem', 'Personalização'],
+    image: productAvental,
   },
   {
     name: 'Jalecos',
     description: 'Jalecos para área da saúde e laboratórios.',
     features: ['Tecido antialérgico', 'Confortáveis', 'Fácil manutenção'],
+    image: productJaleco,
   },
   {
     name: 'Bermudas',
     description: 'Bermudas para ambientes informais ou externos.',
     features: ['Tecido resistente', 'Conforto térmico', 'Personalização'],
+    image: productBermuda,
   },
 ];
 
@@ -60,9 +72,14 @@ const Products = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="p-6 md:p-8">
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                  <Shirt className="w-7 h-7 text-primary" />
+                {/* Product Image */}
+                <div className="w-full h-40 rounded-xl overflow-hidden mb-6 bg-muted">
+                  <img 
+                    src={product.image} 
+                    alt={`${product.name} profissionais - Guaru Uniformes`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
                 </div>
 
                 {/* Content */}
