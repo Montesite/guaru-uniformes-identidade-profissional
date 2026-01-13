@@ -105,21 +105,14 @@ const Vitrine = () => {
         </div>
       </header>
 
-      {/* Iframe - Calculado dinamicamente: 100vh - 80px (header) - 63px (badge) */}
-      <main className="flex-1 w-full" style={{ height: 'calc(100vh - 80px - 63px)' }}>
+      {/* Iframe - Calculado dinamicamente: 100vh - 80px (header) */}
+      <main className="flex-1 w-full" style={{ height: 'calc(100vh - 80px)' }}>
         <iframe
           src="https://guaruuniformes.egestor.com.br/vitrine/"
           className="w-full h-full border-none"
           title="Demonstração de Vitrine"
         />
       </main>
-
-      {/* Badge inferior - 63px */}
-      <div className="h-[63px] w-full bg-navy flex items-center justify-center flex-shrink-0">
-        <p className="text-white/70 text-sm">
-          © {new Date().getFullYear()} Guaru Uniformes. Todos os direitos reservados.
-        </p>
-      </div>
     </div>
   );
 };
