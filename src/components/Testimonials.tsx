@@ -62,7 +62,7 @@ const Testimonials = () => {
                 <img
                   src={testimonial.image}
                   alt={`Depoimento de ${testimonial.name} - ${testimonial.company}`}
-                  className="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-auto max-h-64 object-contain group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
                 {/* WhatsApp Badge */}
