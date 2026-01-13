@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Products from '@/components/Products';
 import Values from '@/components/Values';
+import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -16,6 +17,7 @@ const Index = () => {
         <About />
         <Products />
         <Values />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />
