@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, Store } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import logo from '@/assets/logo-guaru.png';
 
 const Header = () => {
@@ -73,6 +74,17 @@ const Header = () => {
               <Phone className="w-4 h-4" />
               (11) 4378-3584
             </a>
+            <Link
+              to="/vitrine"
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 border ${
+                isScrolled
+                  ? 'border-primary text-primary hover:bg-primary hover:text-primary-foreground'
+                  : 'border-white text-white hover:bg-white hover:text-navy'
+              }`}
+            >
+              <Store className="w-4 h-4" />
+              Vitrine
+            </Link>
             <a
               href="https://wa.me/551143783584"
               target="_blank"
@@ -117,7 +129,15 @@ const Header = () => {
                   {link.label}
                 </a>
               ))}
-              <div className="px-6 py-4 border-t mt-2">
+              <div className="px-6 py-4 border-t mt-2 space-y-3">
+                <Link
+                  to="/vitrine"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-lg font-semibold border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                >
+                  <Store className="w-4 h-4" />
+                  Vitrine
+                </Link>
                 <a
                   href="https://wa.me/551143783584"
                   target="_blank"
