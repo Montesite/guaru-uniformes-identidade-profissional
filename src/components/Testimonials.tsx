@@ -1,4 +1,6 @@
-import { MessageCircle, Quote } from 'lucide-react';
+import { MessageCircle, Quote, X } from 'lucide-react';
+import { useState } from 'react';
+import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
 import depoimento1 from '@/assets/depoimento-1.jpg';
 import depoimento2 from '@/assets/depoimento-2.jpg';
 import depoimento3 from '@/assets/depoimento-3.jpg';
@@ -36,6 +38,8 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   return (
     <section id="depoimentos" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -58,7 +62,10 @@ const Testimonials = () => {
           {testimonials.map((testimonial) => (
             <div key={testimonial.id} className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-border">
               {/* Image Container */}
-              <div className="relative overflow-hidden">
+              <div 
+                className="relative overflow-hidden cursor-pointer"
+                onClick={() => setSelectedImage(testimonial.image)}
+              >
                 <img
                   src={testimonial.image}
                   alt={`Depoimento de ${testimonial.name} - ${testimonial.company}`}
@@ -68,6 +75,12 @@ const Testimonials = () => {
                 {/* WhatsApp Badge */}
                 <div className="absolute top-2 right-2 bg-green-500 text-white p-1.5 rounded-full shadow-lg">
                   <MessageCircle className="w-3 h-3" />
+                </div>
+                {/* Hover overlay */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                  <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium bg-black/50 px-3 py-1 rounded-full">
+                    Clique para ampliar
+                  </span>
                 </div>
               </div>
 
@@ -111,6 +124,22 @@ const Testimonials = () => {
           </a>
         </div>
       </div>
+
+      {/* Lightbox Modal */}
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="max-w-4xl p-0 bg-transparent border-none shadow-none">
+          <DialogClose className="absolute top-2 right-2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors">
+            <X className="w-5 h-5" />
+          </DialogClose>
+          {selectedImage && (
+            <img
+              src={selectedImage}
+              alt="Depoimento ampliado"
+              className="w-full h-auto max-h-[90vh] object-contain rounded-lg animate-scale-in"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
