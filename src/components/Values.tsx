@@ -1,0 +1,109 @@
+import { 
+  Headphones, 
+  Microscope, 
+  Ruler, 
+  Eye, 
+  Cog, 
+  BadgeCheck, 
+  ShieldCheck 
+} from 'lucide-react';
+
+const values = [
+  {
+    icon: Headphones,
+    title: 'Consultoria antes da venda',
+    description: 'Entender o problema do cliente vem antes de oferecer qualquer produto.',
+  },
+  {
+    icon: Microscope,
+    title: 'Conhecimento têxtil aplicado',
+    description: 'Usamos técnica e experiência para indicar o tecido, modelo e acabamento mais adequados.',
+  },
+  {
+    icon: Ruler,
+    title: 'Soluções sob medida',
+    description: 'Cada empresa é única. Cada uniforme também deve ser.',
+  },
+  {
+    icon: Eye,
+    title: 'Transparência e confiança',
+    description: 'Falamos a verdade, orientamos com clareza e criamos relações duradouras.',
+  },
+  {
+    icon: Cog,
+    title: 'Funcionalidade e conforto',
+    description: 'O uniforme precisa funcionar no dia a dia real do trabalho.',
+  },
+  {
+    icon: BadgeCheck,
+    title: 'Identidade profissional',
+    description: 'Vestir bem também comunica valores, organização e profissionalismo.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Compromisso e qualidade',
+    description: 'Do atendimento à entrega, qualidade não é opção — é padrão.',
+  },
+];
+
+const Values = () => {
+  return (
+    <section id="valores" className="section-padding bg-navy text-white">
+      <div className="container-section">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
+            Nossos valores
+          </span>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+            O que nos guia
+          </h2>
+          <p className="text-lg text-white/70 max-w-3xl mx-auto">
+            Nossa missão é ajudar empresas a resolverem seus desafios antes da compra, 
+            oferecendo orientação técnica e soluções têxteis adequadas.
+          </p>
+        </div>
+
+        {/* Mission & Vision */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+            <h3 className="font-display text-2xl font-bold mb-4">Missão</h3>
+            <p className="text-white/80">
+              Ajudar empresas a resolverem seus desafios antes da compra, oferecendo 
+              orientação técnica, esclarecimento de dúvidas e soluções têxteis adequadas 
+              a cada ramo, departamento e ambiente profissional, entregando uniformes 
+              que unem conforto, funcionalidade, identidade e qualidade.
+            </p>
+          </div>
+          <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+            <h3 className="font-display text-2xl font-bold mb-4">Visão</h3>
+            <p className="text-white/80">
+              Ser referência em uniformes profissionais personalizados, reconhecida pela 
+              consultoria têxtil, pela proximidade com o cliente e pela capacidade de 
+              transformar necessidades reais em soluções inteligentes, funcionais e duráveis.
+            </p>
+          </div>
+        </div>
+
+        {/* Values Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {values.map((value, index) => (
+            <div
+              key={value.title}
+              className="group p-6 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+              style={{ animationDelay: `${index * 50}ms` }}
+            >
+              <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">
+                <value.icon className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg mb-2">{value.title}</h3>
+              <p className="text-white/60 text-sm">{value.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Values;
