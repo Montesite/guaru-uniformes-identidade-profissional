@@ -15,7 +15,7 @@ const Vitrine = () => {
   ];
 
   return (
-    <div className="h-screen w-full overflow-hidden flex flex-col">
+    <div className="h-screen w-full overflow-hidden flex flex-col fixed inset-0">
       {/* Header - 80px */}
       <header className="h-20 w-full bg-white shadow-soft flex-shrink-0 z-50">
         <div className="container-section h-full">
