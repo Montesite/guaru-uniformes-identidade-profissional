@@ -1,4 +1,5 @@
-import { Users, Award, Heart, Lightbulb } from 'lucide-react';
+import { Users, Award, Lightbulb } from 'lucide-react';
+import aboutImage from '@/assets/about-image.jpg';
 
 const About = () => {
   return (
@@ -22,23 +23,20 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
           {/* Image Side */}
           <div className="relative">
-            <div className="aspect-[4/3] rounded-2xl bg-gradient-royal overflow-hidden shadow-elegant">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white p-8">
-                  <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white/20 flex items-center justify-center">
-                    <Heart className="w-10 h-10" />
-                  </div>
-                  <p className="font-display text-2xl font-semibold mb-2">
-                    Fundada com paixão
-                  </p>
-                  <p className="text-white/80">
-                    25 de abril de 2023
-                  </p>
-                </div>
-              </div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-elegant">
+              <img 
+                src={aboutImage} 
+                alt="Costureira trabalhando em máquina de costura - tradição têxtil familiar"
+                className="w-full h-full object-cover"
+              />
             </div>
             {/* Decorative element */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-2xl -z-10" />
+            {/* Badge overlay */}
+            <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
+              <p className="font-display text-lg font-semibold text-foreground">Fundada com paixão</p>
+              <p className="text-sm text-muted-foreground">25 de abril de 2023</p>
+            </div>
           </div>
 
           {/* Text Side */}
