@@ -1,5 +1,5 @@
 import { MessageCircle, Quote } from 'lucide-react';
-import { useRef } from 'react';
+import { useMemo } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
 import {
   Carousel,
@@ -45,8 +45,9 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
-  const plugin = useRef(
-    Autoplay({ delay: 4000, stopOnInteraction: true })
+  const autoplayPlugin = useMemo(
+    () => Autoplay({ delay: 4000, stopOnInteraction: true }),
+    []
   );
 
   return (
@@ -68,14 +69,12 @@ const Testimonials = () => {
 
         {/* Testimonials Carousel */}
         <Carousel
-          plugins={[plugin.current]}
+          plugins={[autoplayPlugin]}
           className="w-full max-w-6xl mx-auto"
           opts={{
             align: "start",
             loop: true,
           }}
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
         >
           <CarouselContent className="-ml-4">
             {testimonials.map((testimonial) => (
