@@ -1,12 +1,22 @@
 import { Users, Award, Lightbulb } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import aboutImage from '@/assets/about-image.jpg';
 
 const About = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
+  const { ref: legacyRef, isVisible: legacyVisible } = useScrollAnimation();
+
   return (
     <section id="sobre" className="section-padding bg-background">
       <div className="container-section">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div 
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Nossa história
           </span>
@@ -20,7 +30,12 @@ const About = () => {
         </div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
+        <div 
+          ref={contentRef}
+          className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20 transition-all duration-700 delay-100 ${
+            contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           {/* Image Side */}
           <div className="relative">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-elegant">
@@ -67,7 +82,12 @@ const About = () => {
         </div>
 
         {/* Legacy Section */}
-        <div className="bg-muted/50 rounded-3xl p-8 md:p-12">
+        <div 
+          ref={legacyRef}
+          className={`bg-muted/50 rounded-3xl p-8 md:p-12 transition-all duration-700 delay-200 ${
+            legacyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">

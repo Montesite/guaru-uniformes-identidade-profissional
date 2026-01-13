@@ -1,4 +1,5 @@
 import { CheckCircle } from 'lucide-react';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import productCamiseta from '@/assets/product-camiseta.jpg';
 import productCamisa from '@/assets/product-camisa.jpg';
 import productCalca from '@/assets/product-calca.jpg';
@@ -46,11 +47,20 @@ const products = [
 ];
 
 const Products = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation();
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation();
+
   return (
     <section id="produtos" className="section-padding bg-gradient-section">
       <div className="container-section">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div 
+          ref={headerRef}
+          className={`text-center mb-16 transition-all duration-700 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Nossos produtos
           </span>
@@ -64,7 +74,12 @@ const Products = () => {
         </div>
 
         {/* Products Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div 
+          ref={gridRef}
+          className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 transition-all duration-700 delay-100 ${
+            gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           {products.map((product, index) => (
             <div
               key={product.name}
@@ -105,7 +120,12 @@ const Products = () => {
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-12">
+        <div 
+          ref={ctaRef}
+          className={`text-center mt-12 transition-all duration-700 delay-200 ${
+            ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <p className="text-muted-foreground mb-6">
             Não encontrou o que procura? Desenvolvemos soluções personalizadas.
           </p>
