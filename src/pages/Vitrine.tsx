@@ -17,7 +17,7 @@ const Vitrine = () => {
   return (
     <div className="h-screen w-full overflow-hidden flex flex-col fixed inset-0">
       {/* Header - 80px */}
-      <header className="h-20 w-full bg-white shadow-soft flex-shrink-0 z-50">
+      <header className="h-20 w-full bg-black shadow-soft flex-shrink-0 z-50">
         <div className="container-section h-full">
           <div className="flex items-center justify-between h-full">
             {/* Logo */}
@@ -25,7 +25,7 @@ const Vitrine = () => {
               <img
                 src={logo}
                 alt="Guaru Uniformes - Logo"
-                className="h-12 md:h-14 w-auto"
+                className="h-12 md:h-14 w-auto brightness-0 invert"
               />
             </Link>
 
@@ -35,7 +35,7 @@ const Vitrine = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="nav-link text-foreground hover:text-primary"
+                  className="nav-link text-white/90 hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -46,7 +46,7 @@ const Vitrine = () => {
             <div className="hidden md:flex items-center gap-4">
               <a
                 href="tel:1143783584"
-                className="flex items-center gap-2 text-sm font-medium transition-colors text-foreground hover:text-primary"
+                className="flex items-center gap-2 text-sm font-medium transition-colors text-white/90 hover:text-white"
               >
                 <Phone className="w-4 h-4" />
                 (11) 4378-3584
@@ -55,7 +55,7 @@ const Vitrine = () => {
                 href="https://wa.me/551143783584"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 bg-primary text-primary-foreground hover:bg-primary/90"
+                className="px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 bg-white text-black hover:bg-white/90"
               >
                 Solicitar orçamento
               </a>
@@ -64,7 +64,7 @@ const Vitrine = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 text-foreground"
+              className="md:hidden p-2 text-white"
               aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             >
               {isMobileMenuOpen ? (
