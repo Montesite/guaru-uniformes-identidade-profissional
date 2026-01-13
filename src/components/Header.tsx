@@ -25,10 +25,8 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-soft'
-          : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black ${
+        isScrolled ? 'shadow-soft' : ''
       }`}
     >
       <div className="container-section">
@@ -38,9 +36,7 @@ const Header = () => {
             <img
               src={logo}
               alt="Guaru Uniformes - Logo"
-              className={`h-12 md:h-14 w-auto transition-all duration-300 ${
-                isScrolled ? '' : 'brightness-0 invert'
-              }`}
+              className="h-12 md:h-14 w-auto brightness-0 invert"
             />
           </a>
 
@@ -50,11 +46,7 @@ const Header = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className={`nav-link ${
-                  isScrolled
-                    ? 'text-foreground hover:text-primary'
-                    : 'text-white/90 hover:text-white'
-                }`}
+                className="nav-link text-white/90 hover:text-white"
               >
                 {link.label}
               </a>
@@ -65,22 +57,14 @@ const Header = () => {
           <div className="hidden md:flex items-center gap-4">
             <a
               href="tel:1143783584"
-              className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                isScrolled
-                  ? 'text-foreground hover:text-primary'
-                  : 'text-white/90 hover:text-white'
-              }`}
+              className="flex items-center gap-2 text-sm font-medium transition-colors text-white/90 hover:text-white"
             >
               <Phone className="w-4 h-4" />
               (11) 4378-3584
             </a>
             <Link
               to="/vitrine"
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 border ${
-                isScrolled
-                  ? 'border-primary text-primary hover:bg-primary hover:text-primary-foreground'
-                  : 'border-white text-white hover:bg-white hover:text-navy'
-              }`}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 border border-white text-white hover:bg-white hover:text-black"
             >
               <Store className="w-4 h-4" />
               Vitrine
@@ -89,11 +73,7 @@ const Header = () => {
               href="https://wa.me/551143783584"
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 ${
-                isScrolled
-                  ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                  : 'bg-white text-navy hover:bg-white/90'
-              }`}
+              className="px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 bg-white text-black hover:bg-white/90"
             >
               Solicitar orçamento
             </a>
@@ -102,9 +82,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 transition-colors ${
-              isScrolled ? 'text-foreground' : 'text-white'
-            }`}
+            className="md:hidden p-2 text-white"
             aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
           >
             {isMobileMenuOpen ? (
