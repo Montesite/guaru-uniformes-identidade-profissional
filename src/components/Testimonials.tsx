@@ -48,25 +48,25 @@ const Testimonials = () => {
     <section id="depoimentos" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div ref={headerRef} className={`text-center mb-16 ${headerClass}`}>
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
-            <MessageCircle className="w-4 h-4" />
-            <span className="text-sm font-medium">Depoimentos reais</span>
+        <div ref={headerRef} className={`text-center mb-10 sm:mb-16 ${headerClass}`}>
+          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-3 sm:mb-4">
+            <MessageCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
+            <span className="text-xs sm:text-sm font-medium">Depoimentos reais</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-foreground mb-3 sm:mb-4 px-2">
             O que nossos clientes dizem
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
             A satisfação dos nossos clientes é o nosso maior orgulho. Veja o feedback de quem já vestiu a qualidade Guaru Uniformes.
           </p>
         </div>
 
         {/* Testimonials Grid */}
-        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div ref={gridRef} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto">
           {testimonials.map((testimonial, index) => (
             <div 
               key={testimonial.id} 
-              className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-500 border border-border ${
+              className={`group bg-card rounded-lg sm:rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-500 border border-border ${
                 gridVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'
               }`}
               style={getItemStyle(index)}
@@ -79,38 +79,38 @@ const Testimonials = () => {
                 <img
                   src={testimonial.image}
                   alt={`Depoimento de ${testimonial.name} - ${testimonial.company}`}
-                  className="w-full h-auto max-h-64 object-contain group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-auto max-h-48 sm:max-h-64 object-contain group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
                 {/* WhatsApp Badge */}
-                <div className="absolute top-2 right-2 bg-green-500 text-white p-1.5 rounded-full shadow-lg">
-                  <MessageCircle className="w-3 h-3" />
+                <div className="absolute top-1.5 sm:top-2 right-1.5 sm:right-2 bg-green-500 text-white p-1 sm:p-1.5 rounded-full shadow-lg">
+                  <MessageCircle className="w-2.5 sm:w-3 h-2.5 sm:h-3" />
                 </div>
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                  <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium bg-black/50 px-3 py-1 rounded-full">
+                  <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs sm:text-sm font-medium bg-black/50 px-2 sm:px-3 py-1 rounded-full hidden sm:block">
                     Clique para ampliar
                   </span>
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-3 bg-gradient-to-b from-card to-muted/20">
-                <div className="flex items-start gap-1.5 mb-2">
-                  <Quote className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                  <p className="text-xs text-foreground font-medium italic line-clamp-2">
+              <div className="p-2 sm:p-3 bg-gradient-to-b from-card to-muted/20">
+                <div className="flex items-start gap-1 sm:gap-1.5 mb-1.5 sm:mb-2">
+                  <Quote className="w-3 sm:w-4 h-3 sm:h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-[10px] sm:text-xs text-foreground font-medium italic line-clamp-2">
                     "{testimonial.highlight}"
                   </p>
                 </div>
-                <div className="flex items-center gap-2 pt-2 border-t border-border">
-                  <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
-                    <span className="text-primary font-bold text-xs">
+                <div className="flex items-center gap-1.5 sm:gap-2 pt-1.5 sm:pt-2 border-t border-border">
+                  <div className="w-5 sm:w-6 h-5 sm:h-6 bg-primary/10 rounded-full flex items-center justify-center">
+                    <span className="text-primary font-bold text-[10px] sm:text-xs">
                       {testimonial.name.charAt(0)}
                     </span>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{testimonial.company}</p>
+                    <p className="text-[10px] sm:text-xs font-semibold text-foreground">{testimonial.name}</p>
+                    <p className="text-[8px] sm:text-[10px] text-muted-foreground">{testimonial.company}</p>
                   </div>
                 </div>
               </div>
@@ -119,17 +119,17 @@ const Testimonials = () => {
         </div>
 
         {/* CTA */}
-        <div ref={ctaRef} className={`text-center mt-12 ${ctaClass}`}>
-          <p className="text-muted-foreground mb-4">
+        <div ref={ctaRef} className={`text-center mt-8 sm:mt-12 ${ctaClass}`}>
+          <p className="text-sm sm:text-base text-muted-foreground mb-3 sm:mb-4 px-2">
             Quer fazer parte dessa lista de clientes satisfeitos?
           </p>
           <a
             href="https://wa.me/551143783584?text=Olá! Gostaria de solicitar um orçamento de uniformes."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
+            className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:scale-105 hover:shadow-lg"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-4 sm:w-5 h-4 sm:h-5" />
             Solicite seu orçamento
           </a>
         </div>
