@@ -33,9 +33,23 @@ const Hero = () => {
       {/* Animated gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/70 to-navy/90" />
       
-      {/* Decorative floating elements */}
-      <div className="absolute top-1/4 left-10 w-64 h-64 rounded-full bg-primary/5 blur-3xl animate-float" />
-      <div className="absolute bottom-1/4 right-10 w-96 h-96 rounded-full bg-primary/10 blur-3xl animate-float" style={{ animationDelay: '1s' }} />
+      {/* Decorative floating elements with parallax */}
+      <div 
+        className="absolute top-1/4 left-10 w-64 h-64 rounded-full bg-primary/5 blur-3xl animate-float transition-transform duration-300"
+        style={{ transform: `translateY(${scrollY * 0.2}px) translateX(${scrollY * 0.1}px)` }}
+      />
+      <div 
+        className="absolute bottom-1/4 right-10 w-96 h-96 rounded-full bg-primary/10 blur-3xl animate-float transition-transform duration-300"
+        style={{ animationDelay: '1s', transform: `translateY(${scrollY * -0.15}px) translateX(${scrollY * -0.08}px)` }}
+      />
+      <div 
+        className="absolute top-1/2 left-1/3 w-48 h-48 rounded-full bg-primary/8 blur-2xl animate-float transition-transform duration-300"
+        style={{ animationDelay: '2s', transform: `translateY(${scrollY * 0.25}px)` }}
+      />
+      <div 
+        className="absolute top-1/3 right-1/4 w-32 h-32 rounded-full bg-white/5 blur-2xl animate-float transition-transform duration-300"
+        style={{ animationDelay: '1.5s', transform: `translateY(${scrollY * -0.3}px) translateX(${scrollY * 0.05}px)` }}
+      />
 
       {/* Content */}
       <div className="relative z-10 container-section text-center pt-20">
