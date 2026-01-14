@@ -7,7 +7,7 @@ import {
   BadgeCheck, 
   ShieldCheck 
 } from 'lucide-react';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useAnimationVariant, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 
 const values = [
   {
@@ -48,20 +48,16 @@ const values = [
 ];
 
 const Values = () => {
-  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
-  const { ref: missionRef, isVisible: missionVisible } = useScrollAnimation();
-  const { ref: valuesRef, isVisible: valuesVisible } = useScrollAnimation();
+  const { ref: headerRef, className: headerClass } = useAnimationVariant('fadeUp');
+  const { ref: missionRef, className: missionClass } = useAnimationVariant('fadeRight', { delay: 100 });
+  const { ref: visionRef, className: visionClass } = useAnimationVariant('fadeLeft', { delay: 200 });
+  const { ref: valuesRef, isVisible: valuesVisible, getItemStyle } = useStaggerAnimation(values.length, 80);
 
   return (
     <section id="valores" className="section-padding bg-navy text-white">
       <div className="container-section">
         {/* Section Header */}
-        <div 
-          ref={headerRef}
-          className={`text-center mb-16 transition-all duration-700 ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={headerRef} className={`text-center mb-16 ${headerClass}`}>
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Nossos valores
           </span>
@@ -75,13 +71,8 @@ const Values = () => {
         </div>
 
         {/* Mission & Vision */}
-        <div 
-          ref={missionRef}
-          className={`grid md:grid-cols-2 gap-8 mb-16 transition-all duration-700 delay-100 ${
-            missionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div ref={missionRef} className={`bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 ${missionClass}`}>
             <h3 className="font-display text-2xl font-bold mb-4">Missão</h3>
             <p className="text-white/80">
               Ajudar empresas a resolverem seus desafios antes da compra, oferecendo 
@@ -90,7 +81,7 @@ const Values = () => {
               que unem conforto, funcionalidade, identidade e qualidade.
             </p>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+          <div ref={visionRef} className={`bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 ${visionClass}`}>
             <h3 className="font-display text-2xl font-bold mb-4">Visão</h3>
             <p className="text-white/80">
               Ser referência em uniformes profissionais personalizados, reconhecida pela 
@@ -101,23 +92,20 @@ const Values = () => {
         </div>
 
         {/* Values Grid */}
-        <div 
-          ref={valuesRef}
-          className={`grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 transition-all duration-700 delay-200 ${
-            valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={valuesRef} className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {values.map((value, index) => (
             <div
               key={value.title}
-              className="group p-6 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
-              style={{ animationDelay: `${index * 50}ms` }}
+              className={`group p-6 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-500 ${
+                valuesVisible ? 'opacity-100 translate-y-0 rotate-0' : 'opacity-0 translate-y-8 rotate-3'
+              }`}
+              style={getItemStyle(index)}
             >
-              <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">
-                <value.icon className="w-6 h-6 text-primary" />
+              <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 group-hover:scale-110 transition-all duration-300">
+                <value.icon className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
               </div>
-              <h3 className="font-semibold text-lg mb-2">{value.title}</h3>
-              <p className="text-white/60 text-sm">{value.description}</p>
+              <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors duration-300">{value.title}</h3>
+              <p className="text-white/60 text-sm group-hover:text-white/80 transition-colors duration-300">{value.description}</p>
             </div>
           ))}
         </div>

@@ -1,7 +1,7 @@
 import { MessageCircle, Quote, X } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useAnimationVariant, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import depoimento1 from '@/assets/depoimento-1.jpg';
 import depoimento2 from '@/assets/depoimento-2.jpg';
 import depoimento3 from '@/assets/depoimento-3.jpg';
@@ -40,20 +40,15 @@ const testimonials = [
 
 const Testimonials = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
-  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation();
-  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation();
+  const { ref: headerRef, className: headerClass } = useAnimationVariant('fadeUp');
+  const { ref: gridRef, isVisible: gridVisible, getItemStyle } = useStaggerAnimation(testimonials.length, 120);
+  const { ref: ctaRef, className: ctaClass } = useAnimationVariant('scaleUp', { delay: 200 });
 
   return (
     <section id="depoimentos" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div 
-          ref={headerRef}
-          className={`text-center mb-16 transition-all duration-700 ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={headerRef} className={`text-center mb-16 ${headerClass}`}>
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
             <MessageCircle className="w-4 h-4" />
             <span className="text-sm font-medium">Depoimentos reais</span>
@@ -67,14 +62,15 @@ const Testimonials = () => {
         </div>
 
         {/* Testimonials Grid */}
-        <div 
-          ref={gridRef}
-          className={`grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto transition-all duration-700 delay-100 ${
-            gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          {testimonials.map((testimonial) => (
-            <div key={testimonial.id} className="group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-border">
+        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+          {testimonials.map((testimonial, index) => (
+            <div 
+              key={testimonial.id} 
+              className={`group bg-card rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-500 border border-border ${
+                gridVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'
+              }`}
+              style={getItemStyle(index)}
+            >
               {/* Image Container */}
               <div 
                 className="relative overflow-hidden cursor-pointer"
@@ -123,12 +119,7 @@ const Testimonials = () => {
         </div>
 
         {/* CTA */}
-        <div 
-          ref={ctaRef}
-          className={`text-center mt-12 transition-all duration-700 delay-200 ${
-            ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={ctaRef} className={`text-center mt-12 ${ctaClass}`}>
           <p className="text-muted-foreground mb-4">
             Quer fazer parte dessa lista de clientes satisfeitos?
           </p>
@@ -136,7 +127,7 @@ const Testimonials = () => {
             href="https://wa.me/551143783584?text=Olá! Gostaria de solicitar um orçamento de uniformes."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-medium transition-colors"
+            className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
           >
             <MessageCircle className="w-5 h-5" />
             Solicite seu orçamento
