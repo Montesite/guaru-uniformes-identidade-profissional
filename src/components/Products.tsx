@@ -1,5 +1,5 @@
 import { CheckCircle } from 'lucide-react';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useAnimationVariant, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import productCamiseta from '@/assets/product-camiseta.jpg';
 import productCamisa from '@/assets/product-camisa.jpg';
 import productCalca from '@/assets/product-calca.jpg';
@@ -47,20 +47,15 @@ const products = [
 ];
 
 const Products = () => {
-  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
-  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation();
-  const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation();
+  const { ref: headerRef, className: headerClass } = useAnimationVariant('fadeUp');
+  const { ref: gridRef, isVisible: gridVisible, getItemStyle } = useStaggerAnimation(products.length, 100);
+  const { ref: ctaRef, className: ctaClass } = useAnimationVariant('scaleUp', { delay: 200 });
 
   return (
     <section id="produtos" className="section-padding bg-gradient-section">
       <div className="container-section">
         {/* Section Header */}
-        <div 
-          ref={headerRef}
-          className={`text-center mb-16 transition-all duration-700 ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={headerRef} className={`text-center mb-16 ${headerClass}`}>
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Nossos produtos
           </span>
@@ -74,20 +69,14 @@ const Products = () => {
         </div>
 
         {/* Products Grid */}
-        <div 
-          ref={gridRef}
-          className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 transition-all duration-700 delay-100 ${
-            gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {products.map((product, index) => (
             <div
               key={product.name}
-              className="card-product card-gradient-border group"
-              style={{ 
-                animationDelay: `${index * 100}ms`,
-                transitionDelay: `${index * 50}ms`
-              }}
+              className={`card-product card-gradient-border group transition-all duration-700 ${
+                gridVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'
+              }`}
+              style={getItemStyle(index)}
             >
               <div className="p-6 md:p-8">
                 {/* Product Image */}
@@ -129,12 +118,7 @@ const Products = () => {
         </div>
 
         {/* CTA */}
-        <div 
-          ref={ctaRef}
-          className={`text-center mt-12 transition-all duration-700 delay-200 ${
-            ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={ctaRef} className={`text-center mt-12 ${ctaClass}`}>
           <p className="text-muted-foreground mb-6">
             Não encontrou o que procura? Desenvolvemos soluções personalizadas.
           </p>

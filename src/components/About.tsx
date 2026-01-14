@@ -1,22 +1,25 @@
 import { Users, Award, Lightbulb } from 'lucide-react';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useAnimationVariant, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import aboutImage from '@/assets/about-image.jpg';
 
 const About = () => {
-  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
-  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
-  const { ref: legacyRef, isVisible: legacyVisible } = useScrollAnimation();
+  const { ref: headerRef, className: headerClass } = useAnimationVariant('fadeUp');
+  const { ref: imageRef, className: imageClass } = useAnimationVariant('fadeRight', { delay: 100 });
+  const { ref: textRef, className: textClass } = useAnimationVariant('fadeLeft', { delay: 200 });
+  const { ref: legacyRef, className: legacyClass } = useAnimationVariant('scaleUp', { delay: 100 });
+  const { ref: timelineRef, isVisible: timelineVisible, getItemStyle } = useStaggerAnimation(3, 150);
+
+  const timelineItems = [
+    { icon: Users, name: 'Manoela Panhotta', description: 'Avó de Felipe, deu o pontapé inicial no ramo têxtil no Bom Retiro, SP.' },
+    { icon: Award, name: 'Emilia de Fátima', description: 'Fundou a Confecções Panhotta, transformando talento em sustento.' },
+    { icon: Lightbulb, name: 'Felipe Panhotta', description: 'CEO da Guaru Uniformes, unindo tradição e inovação.' },
+  ];
 
   return (
     <section id="sobre" className="section-padding bg-background">
       <div className="container-section">
         {/* Section Header */}
-        <div 
-          ref={headerRef}
-          className={`text-center mb-16 transition-all duration-700 ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={headerRef} className={`text-center mb-16 ${headerClass}`}>
           <span className="inline-block text-sm font-semibold text-primary uppercase tracking-wider mb-4">
             Nossa história
           </span>
@@ -30,14 +33,9 @@ const About = () => {
         </div>
 
         {/* Main Content */}
-        <div 
-          ref={contentRef}
-          className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20 transition-all duration-700 delay-100 ${
-            contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
           {/* Image Side */}
-          <div className="relative group">
+          <div ref={imageRef} className={`relative group ${imageClass}`}>
             <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-elegant transition-all duration-500 group-hover:shadow-xl">
               <img 
                 src={aboutImage} 
@@ -57,7 +55,7 @@ const About = () => {
           </div>
 
           {/* Text Side */}
-          <div>
+          <div ref={textRef} className={textClass}>
             <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
               O início de tudo
             </h3>
@@ -84,12 +82,7 @@ const About = () => {
         </div>
 
         {/* Legacy Section */}
-        <div 
-          ref={legacyRef}
-          className={`bg-muted/50 rounded-3xl p-8 md:p-12 transition-all duration-700 delay-200 ${
-            legacyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div ref={legacyRef} className={`bg-muted/50 rounded-3xl p-8 md:p-12 ${legacyClass}`}>
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
@@ -116,16 +109,14 @@ const About = () => {
             </div>
 
             {/* Timeline */}
-            <div className="space-y-6">
-              {[
-                { icon: Users, name: 'Manoela Panhotta', description: 'Avó de Felipe, deu o pontapé inicial no ramo têxtil no Bom Retiro, SP.' },
-                { icon: Award, name: 'Emilia de Fátima', description: 'Fundou a Confecções Panhotta, transformando talento em sustento.' },
-                { icon: Lightbulb, name: 'Felipe Panhotta', description: 'CEO da Guaru Uniformes, unindo tradição e inovação.' },
-              ].map((item, index) => (
+            <div ref={timelineRef} className="space-y-6">
+              {timelineItems.map((item, index) => (
                 <div 
                   key={item.name}
-                  className="flex items-start gap-4 group cursor-default"
-                  style={{ animationDelay: `${index * 100}ms` }}
+                  className={`flex items-start gap-4 group cursor-default transition-all duration-700 ${
+                    timelineVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+                  }`}
+                  style={getItemStyle(index)}
                 >
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
                     <item.icon className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
