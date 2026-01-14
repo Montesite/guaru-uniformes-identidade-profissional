@@ -37,18 +37,20 @@ const About = () => {
           }`}
         >
           {/* Image Side */}
-          <div className="relative">
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-elegant">
+          <div className="relative group">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-elegant transition-all duration-500 group-hover:shadow-xl">
               <img 
                 src={aboutImage} 
                 alt="Costureira trabalhando em máquina de costura - tradição têxtil familiar"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-            {/* Decorative element */}
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-2xl -z-10" />
-            {/* Badge overlay */}
-            <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
+            {/* Decorative element with animation */}
+            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-2xl -z-10 transition-all duration-500 group-hover:bg-primary/20 group-hover:-bottom-8 group-hover:-right-8" />
+            {/* Additional decorative element */}
+            <div className="absolute -top-4 -left-4 w-24 h-24 bg-navy/5 rounded-full -z-10 transition-all duration-500 group-hover:bg-navy/10 group-hover:-top-6 group-hover:-left-6" />
+            {/* Badge overlay with glass effect */}
+            <div className="absolute bottom-4 left-4 glass bg-white/90 backdrop-blur-md rounded-xl p-4 shadow-lg transition-all duration-300 group-hover:translate-y-1">
               <p className="font-display text-lg font-semibold text-foreground">Fundada com paixão</p>
               <p className="text-sm text-muted-foreground">25 de abril de 2023</p>
             </div>
@@ -115,39 +117,27 @@ const About = () => {
 
             {/* Timeline */}
             <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Users className="w-6 h-6 text-primary" />
+              {[
+                { icon: Users, name: 'Manoela Panhotta', description: 'Avó de Felipe, deu o pontapé inicial no ramo têxtil no Bom Retiro, SP.' },
+                { icon: Award, name: 'Emilia de Fátima', description: 'Fundou a Confecções Panhotta, transformando talento em sustento.' },
+                { icon: Lightbulb, name: 'Felipe Panhotta', description: 'CEO da Guaru Uniformes, unindo tradição e inovação.' },
+              ].map((item, index) => (
+                <div 
+                  key={item.name}
+                  className="flex items-start gap-4 group cursor-default"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                    <item.icon className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">{item.name}</h4>
+                    <p className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-1">Manoela Panhotta</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Avó de Felipe, deu o pontapé inicial no ramo têxtil no Bom Retiro, SP.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Award className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-1">Emilia de Fátima</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Fundou a Confecções Panhotta, transformando talento em sustento.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Lightbulb className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-1">Felipe Panhotta</h4>
-                  <p className="text-sm text-muted-foreground">
-                    CEO da Guaru Uniformes, unindo tradição e inovação.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
