@@ -1,5 +1,6 @@
 import { MapPin, Phone, Mail, Clock, Instagram } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import whatsappIcon from '@/assets/whatsapp-icon.png';
 
 const Contact = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
@@ -124,8 +125,9 @@ const Contact = () => {
                 href="https://wa.me/551143783584"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-elegant"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-elegant"
               >
+                <img src={whatsappIcon} alt="WhatsApp" className="w-6 h-6" />
                 Solicitar orçamento pelo WhatsApp
               </a>
             </div>
