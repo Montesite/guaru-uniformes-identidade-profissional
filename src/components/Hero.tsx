@@ -1,25 +1,32 @@
 import { ArrowRight } from 'lucide-react';
 import heroBackground from '@/assets/hero-background.jpg';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 
 const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+
+  const handleScroll = useCallback(() => {
+    setScrollY(window.scrollY);
+  }, []);
 
   useEffect(() => {
     setIsLoaded(true);
-  }, []);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
 
   return (
     <section
       id="inicio"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Image with parallax-like effect */}
+      {/* Background Image with parallax effect */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-300"
         style={{ 
           backgroundImage: `url(${heroBackground})`,
-          transform: isLoaded ? 'scale(1)' : 'scale(1.1)'
+          transform: `scale(${isLoaded ? 1.1 : 1.2}) translateY(${scrollY * 0.4}px)`
         }}
       />
       
