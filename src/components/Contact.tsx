@@ -41,13 +41,13 @@ const Contact = () => {
 
             <div className="space-y-6">
               {/* Address */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4 group cursor-default">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                  <MapPin className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1">Endereço</h4>
-                  <p className="text-muted-foreground">
+                  <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">Endereço</h4>
+                  <p className="text-muted-foreground group-hover:text-foreground transition-colors duration-300">
                     Avenida Otávio Braga de Mesquita, 1181 (Sala 1)<br />
                     Vila Florida - Guarulhos, SP
                   </p>
@@ -55,12 +55,12 @@ const Contact = () => {
               </div>
 
               {/* Phone */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4 group">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                  <Phone className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1">Telefone</h4>
+                  <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">Telefone</h4>
                   <a 
                     href="tel:1143783584" 
                     className="text-muted-foreground hover:text-primary transition-colors"
@@ -71,12 +71,12 @@ const Contact = () => {
               </div>
 
               {/* Email */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4 group">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                  <Mail className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1">E-mail</h4>
+                  <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">E-mail</h4>
                   <a 
                     href="mailto:felipe@guaruuniformes.com.br" 
                     className="text-muted-foreground hover:text-primary transition-colors"
@@ -87,13 +87,13 @@ const Contact = () => {
               </div>
 
               {/* Hours */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4 group cursor-default">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                  <Clock className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1">Horário de funcionamento</h4>
-                  <p className="text-muted-foreground">
+                  <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">Horário de funcionamento</h4>
+                  <p className="text-muted-foreground group-hover:text-foreground transition-colors duration-300">
                     Segunda a Quinta: 8h às 18h<br />
                     Sexta: 8h às 17h
                   </p>
@@ -101,12 +101,12 @@ const Contact = () => {
               </div>
 
               {/* Instagram */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Instagram className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-4 group">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/20 group-hover:scale-110">
+                  <Instagram className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-1">Instagram</h4>
+                  <h4 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">Instagram</h4>
                   <a 
                     href="https://instagram.com/guaruuniformes" 
                     target="_blank" 
@@ -125,7 +125,7 @@ const Contact = () => {
                 href="https://wa.me/551143783584"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-elegant"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-elegant glow-primary-hover hover:-translate-y-1"
               >
                 <img src={whatsappIcon} alt="WhatsApp" className="w-6 h-6" />
                 Solicitar orçamento pelo WhatsApp

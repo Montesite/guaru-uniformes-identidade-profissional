@@ -1,52 +1,86 @@
 import { ArrowRight } from 'lucide-react';
 import heroBackground from '@/assets/hero-background.jpg';
+import { useEffect, useState } from 'react';
 
 const Hero = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
+
   return (
     <section
       id="inicio"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Image */}
+      {/* Background Image with parallax-like effect */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBackground})` }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000"
+        style={{ 
+          backgroundImage: `url(${heroBackground})`,
+          transform: isLoaded ? 'scale(1)' : 'scale(1.1)'
+        }}
       />
       
-      {/* Dark Overlay for text readability */}
+      {/* Animated gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/70 to-navy/90" />
+      
+      {/* Decorative floating elements */}
+      <div className="absolute top-1/4 left-10 w-64 h-64 rounded-full bg-primary/5 blur-3xl animate-float" />
+      <div className="absolute bottom-1/4 right-10 w-96 h-96 rounded-full bg-primary/10 blur-3xl animate-float" style={{ animationDelay: '1s' }} />
 
       {/* Content */}
       <div className="relative z-10 container-section text-center pt-20">
         <div className="max-w-4xl mx-auto">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 text-sm mb-8">
+          <div 
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-white/90 text-sm mb-8 transition-all duration-700 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
             Mais de 3 gerações de tradição têxtil
           </div>
 
           {/* H1 - Company Name */}
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight">
+          <h1 
+            className={`font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight transition-all duration-700 delay-100 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             Guaru Uniformes
           </h1>
 
           {/* H2 - Slogan/Description */}
-          <h2 className="text-xl md:text-2xl lg:text-3xl text-white/90 font-light mb-4">
+          <h2 
+            className={`text-xl md:text-2xl lg:text-3xl text-white/90 font-light mb-4 transition-all duration-700 delay-200 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             Um legado que se veste
           </h2>
 
-          <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10">
+          <p 
+            className={`text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 transition-all duration-700 delay-300 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             Especialistas em uniformes profissionais personalizados. Consultoria têxtil, 
             qualidade e soluções sob medida para transformar a identidade da sua empresa.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div 
+            className={`flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 delay-400 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
             <a
               href="https://wa.me/551143783584"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-hero group"
+              className="btn-hero group glow-primary-hover"
             >
               Solicitar orçamento
               <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -57,23 +91,30 @@ const Hero = () => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-white/10">
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">3+</div>
-              <div className="text-sm text-white/60">Gerações de tradição</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">100%</div>
-              <div className="text-sm text-white/60">Personalizado</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">SP</div>
-              <div className="text-sm text-white/60">Guarulhos</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">∞</div>
-              <div className="text-sm text-white/60">Compromisso</div>
-            </div>
+          <div 
+            className={`grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-white/10 transition-all duration-700 delay-500 ${
+              isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {[
+              { value: '3+', label: 'Gerações de tradição' },
+              { value: '100%', label: 'Personalizado' },
+              { value: 'SP', label: 'Guarulhos' },
+              { value: '∞', label: 'Compromisso' },
+            ].map((stat, index) => (
+              <div 
+                key={stat.label} 
+                className="text-center stat-item group cursor-default"
+                style={{ animationDelay: `${600 + index * 100}ms` }}
+              >
+                <div className="text-3xl md:text-4xl font-bold text-white mb-2 transition-transform duration-300 group-hover:scale-110">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-white/60 group-hover:text-white/80 transition-colors">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

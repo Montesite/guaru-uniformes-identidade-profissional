@@ -83,22 +83,27 @@ const Products = () => {
           {products.map((product, index) => (
             <div
               key={product.name}
-              className="card-product group"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className="card-product card-gradient-border group"
+              style={{ 
+                animationDelay: `${index * 100}ms`,
+                transitionDelay: `${index * 50}ms`
+              }}
             >
               <div className="p-6 md:p-8">
                 {/* Product Image */}
-                <div className="w-full h-40 rounded-xl overflow-hidden mb-6 bg-muted">
+                <div className="w-full h-40 rounded-xl overflow-hidden mb-6 bg-muted relative">
                   <img 
                     src={product.image} 
                     alt={`${product.name} profissionais - Guaru Uniformes`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                   />
+                  {/* Image overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
 
                 {/* Content */}
-                <h3 className="font-display text-xl font-bold text-foreground mb-3">
+                <h3 className="font-display text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
                   {product.name}
                 </h3>
                 <p className="text-muted-foreground mb-4">
@@ -107,9 +112,13 @@ const Products = () => {
 
                 {/* Features */}
                 <ul className="space-y-2">
-                  {product.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                  {product.features.map((feature, featureIndex) => (
+                    <li 
+                      key={feature} 
+                      className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300"
+                      style={{ transitionDelay: `${featureIndex * 50}ms` }}
+                    >
+                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 transition-transform duration-300 group-hover:scale-110" />
                       {feature}
                     </li>
                   ))}
@@ -133,7 +142,7 @@ const Products = () => {
             href="https://wa.me/551143783584"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-elegant"
+            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-elegant glow-primary-hover hover:-translate-y-1"
           >
             Fale com um especialista
           </a>
